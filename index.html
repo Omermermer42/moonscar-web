@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moonscar Company | Pürüzlerden Doğan Mükemmellik</title>
+<!-- DEĞİŞTİR: intro.mp4, logo.png, proje görselleri; e-posta, WhatsApp ve adres (aşağıdaki CONFIG) -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--ink:#111318;--slate:#4A5160;--gold:linear-gradient(115deg,#8E6B14,#C89D28 35%,#E6CA7A 55%,#B5891C)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.65 'Plus Jakarta Sans',sans-serif;color:var(--slate);background:radial-gradient(circle at 50% 0,#fff,#F4F5F7 45%,#ECEEF2);overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.025;z-index:60;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.brand{font-family:Cinzel,serif;color:var(--ink);letter-spacing:.03em;line-height:1.3}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#f4f5f7cc;backdrop-filter:blur(14px)}
+#burger{width:44px;height:44px;position:relative;z-index:42}
+#burger i{position:absolute;left:11px;width:22px;height:2px;background:var(--ink);transition:transform .35s,opacity .2s}
+#burger i:nth-child(1){top:15px}#burger i:nth-child(2){top:21px}#burger i:nth-child(3){top:27px}
+.open #burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}.open #burger i:nth-child(2){opacity:0}.open #burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+nav{position:fixed;top:0;bottom:0;left:0;width:min(84vw,340px);z-index:40;background:#f7f8faf7;padding:90px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;overflow:auto;transform:translateX(-101%);visibility:hidden;transition:.45s cubic-bezier(.2,.9,.25,1)}
+.open nav{transform:none;visibility:visible;box-shadow:20px 0 60px #1113}
+nav .sub{padding-left:16px;font-size:14px}
+.right{display:flex;gap:12px;align-items:center;font-size:12px}
+.brand{display:inline-flex;align-items:center;gap:6px}
+.brand img{height:30px;width:auto;border-radius:6px;display:inline-block}
+main{padding:64px 0 90px}
+.hero{text-align:center}
+.hero-enter h1,.hero-enter>p,.hero-enter #hedefler{animation:heroRise .9s cubic-bezier(.22,1,.36,1) both}
+.hero-enter>p{animation-delay:.12s}.hero-enter #hedefler{animation-delay:.22s}
+@keyframes heroRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#stage{height:min(36svh,340px);position:relative;touch-action:pan-y;cursor:grab}
+#stage:after{content:"";position:absolute;bottom:2px;left:50%;width:170px;height:18px;margin-left:-85px;background:radial-gradient(closest-side,#1113184d,transparent)}
+canvas{display:block;margin:auto}
+h1{font-size:clamp(21px,6vw,38px);padding:8px 16px}.hero p{max-width:34em;margin:auto;padding:0 20px;font-size:14px}
+section{max-width:960px;margin:auto;padding:36px 18px;scroll-margin-top:70px}h2{font-size:24px;margin-bottom:16px}
+#hedefler{padding-top:14px;text-align:left}#hedefler h2{font-size:18px;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center}
+.arr{display:none;width:40px;font-size:24px}@media(hover:hover){.arr{display:inline}}
+#track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px;scrollbar-width:none}
+#track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 76%;max-width:290px;scroll-snap-align:center;text-align:left}
+.vis{height:140px;border-radius:14px;background:var(--bg);box-shadow:inset 0 -30px 50px #0007,0 12px 24px #1112;overflow:hidden}
+.vis img{width:100%;height:100%;object-fit:cover;display:block}
+.slide span{display:block;padding:8px 2px;font-size:14px;color:var(--ink)}
+#dots{display:flex;justify-content:center;gap:8px}#dots i{width:6px;height:6px;border-radius:9px;background:#c59b2744;transition:background .3s,width .3s}#dots i.on{background:#B5891C;width:16px}
+.card{position:relative;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #c59b273d;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 2px 4px #1113180a,0 18px 40px #11131814;scroll-margin-top:80px}
+.card h3{font-size:18px;margin-bottom:8px}.card p{margin-bottom:8px;font-size:15px}
+.tag{display:inline-block;font-size:12px;border:1px solid #c59b2766;border-radius:20px;padding:1px 10px;margin:0 5px 5px 0}.stage{background:#111318;color:#E6CA7A}
+.lit:before{content:"";position:absolute;inset:-2px;border:2px solid #C89D28;border-radius:inherit;box-shadow:0 0 28px #c89d2877;animation:lit 1.8s forwards;pointer-events:none}
+@keyframes lit{0%,100%{opacity:0}15%,70%{opacity:1}}
+.branch{border-top:2px solid #C89D28;transition:transform .35s}.branch:hover{transform:translateY(-4px)}
+@media(min-width:720px){.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}
+.btn{background:var(--gold);color:var(--ink);font-weight:600;border-radius:12px;padding:12px 20px}
+label{display:block;margin-bottom:14px;background:linear-gradient(#C89D28,#C89D28) bottom/0 2px no-repeat;transition:background-size .4s}label:focus-within{background-size:100% 2px}
+input,textarea{display:block;width:100%;font:inherit;background:transparent;border:0;border-bottom:1px solid #4a516055;padding:8px 0;outline:0}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;box-shadow:0 0 0 0 #c89d2888;animation:br 3s infinite;border-radius:40px}
+@keyframes br{70%{box-shadow:0 0 0 14px #c89d2800}}
+#sheet{position:fixed;right:16px;bottom:80px;z-index:26;display:grid;gap:14px;text-align:left}#sheet[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:45}
+
+/* --- SİNEMATİK AÇILIŞ (intro.mp4 + 3B Yedek) --- */
+#intro{position:fixed;inset:0;z-index:70;background:#000;overflow:hidden;transition:opacity 1.35s cubic-bezier(.22,1,.36,1),filter 1.35s ease}
+#intro.out{opacity:0;filter:brightness(1.28);pointer-events:none}
+#intro.gone{visibility:hidden;pointer-events:none}
+#intro video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .8s ease;-webkit-mask-image:radial-gradient(ellipse at center,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 72%,transparent 100%)}
+#intro video.on{opacity:1}
+#intro canvas{position:absolute;inset:0;z-index:1;margin:auto;animation:fade 1s both}@keyframes fade{from{opacity:0}}
+/* Optik köşe kararması ve ince film greni */
+#intro:before,#intro:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
+#intro:before{background:radial-gradient(ellipse at center,transparent 56%,#000a 100%)}
+#intro:after{opacity:.028;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+#introLoader{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;transition:opacity .5s ease}
+#introLoader[hidden]{display:none}
+#introLoader i{width:46px;height:46px;border-radius:50%;border:1.5px solid #c89d282e;border-top-color:#E6CA7A;animation:spin 1.1s linear infinite}
+#introLoader span{font-family:Cinzel,serif;font-size:12px;letter-spacing:.36em;color:#e6ca7acc}
+@keyframes spin{to{transform:rotate(360deg)}}
+#introTap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:13px 26px;border-radius:40px;border:1px solid #c89d28cc;background:#0a0b0ed9;backdrop-filter:blur(10px);color:#F3DF9A;font-size:14px;letter-spacing:.04em;box-shadow:0 0 32px #c89d2833}
+#introTap[hidden]{display:none}
+#introControls{position:absolute;right:16px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:8px;align-items:center}
+#introControls button{color:#eee;background:#0a0b0e88;backdrop-filter:blur(8px);border:1px solid #c89d2888;border-radius:30px;padding:9px 16px;min-height:40px;font-size:13px;transition:background .25s,border-color .25s}
+#introControls button:hover{background:#181a20cc;border-color:#E6CA7A}
+#introControls button[hidden]{display:none}
+#introBar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffffff14;z-index:4;pointer-events:none}
+#introBar i{display:block;height:100%;width:0%;background:var(--gold);transition:width .16s linear}
+
+.rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-label="Moonscar Company açılış animasyonu">
+<!-- DEĞİŞTİR: İndirdiğin açılış videosunun adını intro.mp4 yapıp index.html ile aynı klasöre koy -->
+<video id="introVideo" src="intro.mp4" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+<div id="introLoader" aria-hidden="true"><i></i><span>MOONSCAR</span></div>
+<button id="introTap" type="button" hidden>Açılış Videosunu Oynat</button>
+<div id="introControls">
+  <button id="soundBtn" type="button" aria-pressed="false" hidden>Sesi Aç</button>
+  <button id="skip" type="button">Animasyonu Geç</button>
+</div>
+<div id="introBar" aria-hidden="true"><i></i></div>
+</div>
+<header>
+<button id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
+<div class="right">
+<!-- DEĞİŞTİR: logo.png dosyasını aynı klasöre koy (eğer .jpg ise buradaki logo.png yazısını logo.jpg yap) -->
+<span class="brand"><img src="logo.png" alt="Moonscar Company" onerror="this.parentNode.textContent='◐ MOONSCAR COMPANY'"></span>
+<a href="#iletisim" data-go>İletişim</a></div>
+</header>
+<nav>
+<a href="#projeler" data-go>Projelerimiz</a>
+<a href="#dallar" data-go>Moonscar Dalları</a>
+<a class="sub" href="#oyun" data-go>Oyun Dalı</a><a class="sub" href="#egitim" data-go>Eğitim Dalı</a><a class="sub" href="#ozel" data-go>Özel Proje Dalı</a>
+<a href="#adres" data-go>Adresimiz</a><a href="#iletisim" data-go>İletişimimiz</a>
+<hr style="width:100%;border-color:#c59b2744"><button data-replay>Açılış Animasyonunu Tekrar İzle</button>
+</nav>
+<main>
+<div class="hero">
+<div id="stage" role="img" aria-label="Altın çatlaklı, dönen Ay"></div>
+<h1>Pürüzlerden Doğan Mükemmellik</h1>
+<p>C#, Python ve yapay zekâ ile dijital dünyadaki eksikleri sade, güvenilir ve kalıcı yazılım çözümlerine dönüştürüyoruz.</p>
+<section id="hedefler">
+<div class="row"><h2>Hedeflerimiz</h2><div><button class="arr" data-d="-1" aria-label="Önceki">‹</button><button class="arr" data-d="1" aria-label="Sonraki">›</button></div></div>
+<div id="track"></div><div id="dots"></div>
+</section>
+</div>
+<section id="projeler"><h2>Projelerimiz</h2><div id="details"></div></section>
+<section id="dallar"><h2>Moonscar Dalları</h2><div class="grid">
+<article class="card branch rv" id="oyun"><h3>Oyun Dalı</h3><p>C# ile kurulan oynanış sistemleri ve etkileşimli dünyalar.</p></article>
+<article class="card branch rv" id="egitim"><h3>Eğitim Dalı</h3><p>Kendi yolculuğumuzdan ilhamla, sıfırdan üretmeye uzanan uygulamalı yazılım eğitimi.</p></article>
+<article class="card branch rv" id="ozel"><h3>Özel Proje Dalı</h3><p>Gerçek ihtiyaçlar için otomasyon, Python araçları ve yapay zekâ entegrasyonları.</p></article>
+</div></section>
+<section id="adres"><h2>Adresimiz</h2><div class="card rv"><p id="addr"></p><p id="hours"></p><p id="social"></p><button class="btn" data-copy="address">Adresi Kopyala</button></div></section>
+<section id="iletisim"><h2>İletişimimiz</h2>
+<!-- Formspree için: forma action="https://formspree.io/f/KODUN" method="POST" ekle ve aşağıdaki submit kodunu fetch ile değiştir -->
+<form class="card rv" id="form" novalidate>
+<label>İsim<input name="isim" autocomplete="name"></label>
+<label>E-posta<input name="eposta" type="email" autocomplete="email"></label>
+<label>Mesajınız<textarea name="mesaj" rows="3"></textarea></label>
+<p id="msg" role="status"></p><button class="btn">Mesajı Hazırla</button></form></section>
+<footer style="text-align:center;font-size:13px"><p>Moonscar Company</p><button data-replay>Açılış Animasyonunu Tekrar İzle</button></footer>
+</main>
+<button id="fab" class="btn">Bize Ulaşın</button>
+<div id="sheet" class="card" hidden><a id="mail">E-posta Gönder</a><a id="wa" target="_blank" rel="noopener">WhatsApp'tan Yaz</a><button data-copy="email">E-postayı Kopyala</button></div>
+<div id="toast" role="status"></div>
+<script>
+// Düzenlenebilir bilgiler
+const CONFIG={
+ email:"ornek@alanadiniz.com", // DEĞİŞTİR
+ whatsapp:"905XXXXXXXXX",      // DEĞİŞTİR
+ address:"Adres yakında eklenecek", // DEĞİŞTİR
+ workingHours:"Hafta içi 09.00–18.00", // DEĞİŞTİR
+ socials:{} // Örnek: {GitHub:"https://github.com/kullanici"}
+};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// DEĞİŞTİR: Gerçek görsel için .vis kutusunun içine <img src="proje1.jpg" alt=""> ekle
+const P=[
+['Yapay Zekâ İş Akışı Asistanı','Tekrarlayan işleri anlayıp adımlara bölen bir yardımcı.','İnsanlara düşünmeye ve üretmeye daha çok zaman bırakacak.',['Python','Yapay Zeka'],'Vizyon & Planlama','radial-gradient(circle at 70% 30%,#E6CA7A,transparent 8%),repeating-linear-gradient(90deg,#2a2e38 0 34px,#4a5160 35px 36px)'],
+['C# Oyun Çekirdek Motoru','Oyunlar için sade, yeniden kullanılabilir temel sistemler.','Küçük ekiplerin fikirlerini daha hızlı oynanır hale getirecek.',['C#'],'Ar-Ge Süreci','conic-gradient(from 210deg at 50% 25%,#15171d,#777d8a,#262a33,#b5891c,#15171d)'],
+['Kintsugi Hata Analizi','Yazılım hatalarını ve verilerini anlamlı örüntülere dönüştüren araç.','Hataları gizlenecek kusur değil, onarım rehberi yapacak.',['Python','Yapay Zeka'],'Prototip Aşamasında','linear-gradient(112deg,transparent 47%,#E6CA7A 48% 49%,transparent 50%),linear-gradient(40deg,#8b8e95,#d9dade,#777a82)'],
+['Sıfırdan Üretene Kodlama Portalı','Yeni başlayanları gerçek projelerle ilerleten öğrenme alanı.','Yazılım öğrenmeyi daha anlaşılır ve erişilebilir kılacak.',['C#','Python'],'Vizyon & Planlama','repeating-linear-gradient(0deg,#d7d8dc 0 17px,#8d919b 18px 34px)']];
+P.forEach((p,i)=>{
+ $('#track').insertAdjacentHTML('beforeend',`<a class="slide" href="#p${i}" data-go><div class="vis" style="--bg:${p[5]}"></div><span>${p[0]}</span></a>`);
+ $('#dots').insertAdjacentHTML('beforeend','<i></i>');
+ $('#details').insertAdjacentHTML('beforeend',`<article class="card rv" id="p${i}"><h3>${p[0]}</h3><span class="tag stage">${p[4]}</span><p><b>Projenin Amacı:</b> ${p[1]}</p><p><b>Dünyaya Ne Katacak?</b> ${p[2]}</p>${p[3].map(t=>`<span class="tag">${t}</span>`).join('')}<p><a href="#hedefler" data-go><u>Hedeflere Dön</u></a></p></article>`);
+});
+const tr=$('#track'),step=()=>tr.children[1].offsetLeft-tr.children[0].offsetLeft;
+const dot=()=>{const n=Math.round(tr.scrollLeft/step());$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i==n))};
+tr.onscroll=dot;dot();$$('.arr').forEach(b=>b.onclick=()=>tr.scrollBy({left:step()*b.dataset.d,behavior:'smooth'}));
+const menu=o=>{document.body.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)};
+$('#burger').onclick=()=>menu(!document.body.classList.contains('open'));
+document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!e.target.closest('nav')&&!e.target.closest('#burger'))menu(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);$('#sheet').hidden=true}});
+$$('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();menu(false);const t=$(a.getAttribute('href'));t.classList.add('in');t.scrollIntoView({behavior:calm?'auto':'smooth'});t.classList.remove('lit');void t.offsetWidth;t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),2400)});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));$$('.rv').forEach(e=>io.observe(e));
+// İletişim bilgileri
+$('#addr').textContent=CONFIG.address;$('#hours').textContent=CONFIG.workingHours;
+for(const[k,v]of Object.entries(CONFIG.socials)){const a=document.createElement('a');a.href=v;a.textContent=k+' ';$('#social').append(a)}
+$('#mail').href='mailto:'+CONFIG.email;$('#wa').href='https://wa.me/'+CONFIG.whatsapp;
+$('#fab').onclick=()=>$('#sheet').hidden=!$('#sheet').hidden;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1800)};
+$$('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(CONFIG[b.dataset.copy]).then(()=>toast('Kopyalandı'),()=>toast('Kopyalanamadı')));
+$('#form').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.isim.value.trim(),m=f.eposta.value.trim(),t=f.mesaj.value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){$('#msg').textContent='Lütfen isminizi, geçerli bir e-posta adresi ve mesajınızı yazın.';return}
+ location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Web sitesi mesajı: '+n)}&body=${encodeURIComponent(t+'\n\n'+m)}`;
+ $('#msg').textContent='Mesajınız hazır. Açılan e-posta uygulamasından göndermeyi unutmayın.'};
+
+// Üç boyutlu Kintsugi Ay & Açılış Elemanları
+const stage=$('#stage'),heroEl=$('.hero'),intro=$('#intro'),video=$('#introVideo');
+const introLoader=$('#introLoader'),introTap=$('#introTap'),soundBtn=$('#soundBtn'),introBar=$('#introBar i');
+let R,scene,cam,moon,mat,key,halo,stars,floor,mirror,rt,mcam,env,vx=0,drag=null,seen=true,zoom=false,t0=0,done=false,timer,ended,texTimer,texStarted=false,stallTimer;
+
+const setBar=p=>{introBar.style.width=Math.max(0,Math.min(100,p*100)).toFixed(1)+'%'};
+
+// Küre üzerinde dikişsiz gürültü
+const hash=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1442695041);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967295};
+function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),f=t=>t*t*(3-2*t),u=f(x-X),v=f(y-Y),w=f(z-Z),l=(a,b,t)=>a+(b-a)*t,
+ q=k=>l(l(hash(X,Y,k),hash(X+1,Y,k),u),l(hash(X,Y+1,k),hash(X+1,Y+1,k),u),v);return l(q(Z),q(Z+1),w)}
+const fbm=(x,y,z,n)=>{let s=0,a=.5;while(n--){s+=a*noise(x,y,z);x*=2.03;y*=2.03;z*=2.03;a*=.5}return s};
+const low=(navigator.deviceMemory||8)<=4,FY=-1.22,uT={value:0};
+const rest=()=>new Promise(r=>setTimeout(r));
+
+async function textures(){
+ const W=1024,H=512,N=W*H,h=new Float32Array(N),al=new Float32Array(N),PI=Math.PI;
+ let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+ const dir=(x,y)=>{const p=x/W*2*PI,t=y/H*PI;return[-Math.cos(p)*Math.sin(t),Math.cos(t),Math.sin(p)*Math.sin(t)]};
+ for(let y=0,i=0;y<H;y++){for(let x=0;x<W;x++,i++){const[a,b,c]=dir(x,y),wp=fbm(a*2+5,b*2,c*2,3),
+   sea=Math.min(1,Math.max(0,(fbm(a*1.6+wp*2,b*1.6+wp*2,c*1.6,4)-.46)*7)),d=fbm(a*14,b*14,c*14,4);
+   al[i]=168-72*sea+(d-.47)*85;h[i]=(d-.5)*(2.2-1.4*sea)+(wp-.5)*2-sea}
+  if(y%24==0)await rest()}
+ function crater(cx,cy,rad,ray){const C=dir(cx,cy),reach=rad*(ray?5:1.5),ry=Math.ceil(reach/PI*H),rx=Math.ceil(ry/Math.max(.04,Math.sin(cy/H*PI))),k=rad*90;
+  for(let y=Math.max(0,cy-ry|0);y<Math.min(H,cy+ry);y++)for(let x=cx-Math.min(rx,W/2)|0;x<cx+Math.min(rx,W/2);x++){const xx=(x%W+W)%W,p=dir(xx,y),d=Math.hypot(p[0]-C[0],p[1]-C[1],p[2]-C[2])/rad,i=y*W+xx;
+   const rim=Math.exp(-(((d-1)/.17)**2));if(d<1)h[i]-=k*.55*(1-d*d);h[i]+=k*.3*rim;al[i]+=rim*20-(d<.7?9:0);
+   if(ray&&d>1&&d<5){const s=noise(Math.atan2(y-cy,(x-cx)*Math.sin(cy/H*PI))*9,cx,1);al[i]+=Math.max(0,s-.55)*90*(1-d/5)}}}
+ for(let i=0;i<1400;i++)crater(r()*W,Math.acos(1-2*r())/PI*H,.006+Math.pow(r(),6)*.16,0);
+ await rest();
+ [[370,195,.11],[180,300,.09],[720,170,.07]].forEach(c=>crater(...c,1));
+ // Kintsugi fay hatları
+ const cv=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.lineCap=x.lineJoin='round';x.strokeStyle='#fff';return x},gold=cv(),core=cv();
+ const norm=v=>{const l=Math.hypot(...v);return v.map(a=>a/l)};
+ function crack(p,t,n,w){while(n--){const d=p[0]*t[0]+p[1]*t[1]+p[2]*t[2];t=norm(t.map((a,i)=>a-p[i]*d));
+  const c=[p[1]*t[2]-p[2]*t[1],p[2]*t[0]-p[0]*t[2],p[0]*t[1]-p[1]*t[0]],turn=(r()-.5)*.55;t=norm(t.map((a,i)=>a+c[i]*turn));
+  p=norm(p.map((a,i)=>a+t[i]*.009));
+  const lat=Math.acos(p[1]),x=((Math.atan2(p[2],-p[0])/(2*PI)+1)%1)*W,y=lat/PI*H,v=w*(.6+fbm(p[0]*9,p[1]*9,p[2]*9,3));
+  [[gold,v],[core,v*.3]].forEach(([g,q])=>{g.fillStyle='#fff';[-W,0,W].forEach(o=>{g.beginPath();g.ellipse(x+o,y,q/2/Math.max(.06,Math.sin(lat)),q/2,0,0,7);g.fill()})});
+  w*=.988;if(r()<.045&&n>16)crack(p,norm(t.map((a,i)=>a+c[i]*(r()>.5?1.2:-1.2))),n>>1,w*.65)}}
+ for(let i=0;i<9;i++){const y=1-2*(i+.5)/9,a=i*2.4,q=Math.sqrt(1-y*y);crack(i?[q*Math.cos(a),y*.8,q*Math.sin(a)]:norm([-.2,.25,.95]),norm([r()-.5,r()-.5,r()-.5]),70,3.6)}
+ const G=gold.getImageData(0,0,W,H).data,K=core.getImageData(0,0,W,H).data;
+ for(let i=0;i<N;i++)h[i]+=G[i*4+3]/255*1.1-K[i*4+3]/255*1.9;
+ const out=[0,1,2,3,4].map(()=>{const c=cv();return[c,c.createImageData(W,H)]}),[A,Nm,RM,E,D]=out.map(o=>o[1].data);
+ for(let y=0,i=0;y<H;y++){const sx=1/Math.max(.2,Math.sin((y+.5)/H*PI));for(let x=0;x<W;x++,i++){
+  // Sobel süzgeciyle normal haritası
+  const q=(dx,dy)=>h[Math.min(H-1,Math.max(0,y+dy))*W+(x+dx+W)%W],
+   gx=(q(1,-1)+2*q(1,0)+q(1,1)-q(-1,-1)-2*q(-1,0)-q(-1,1))*.16*sx,gy=(q(-1,1)+2*q(0,1)+q(1,1)-q(-1,-1)-2*q(0,-1)-q(1,-1))*.16,
+   l=Math.hypot(gx,gy,1),j=i*4,g=G[j+3]/255,k=K[j+3]/255,v=al[i];
+  Nm.set([128-gx/l*127,128+gy/l*127,128+127/l,255],j);
+  A.set([v+(214-v)*g,v+(170-v)*g,v*.97+(88-v*.97)*g,255],j);
+  RM.set([0,236-180*g,8+240*g,255],j);
+  E.set([255*k,170*k,60*k,255],j);
+  const dh=Math.max(0,Math.min(255,128+h[i]*26));D.set([dh,dh,dh,255],j)}
+  if(y%48==0)await rest()}
+ return out.map(([c,d],n)=>{c.putImageData(d,0,0);const t=new THREE.CanvasTexture(c.canvas);t.anisotropy=4;if(n==0||n==3)t.encoding=THREE.sRGBEncoding;return t});
+}
+
+function startTextures(){
+ if(!R||texStarted)return;
+ texStarted=true;
+ clearTimeout(texTimer);
+ textures().then(([a,n,m,g,d])=>{
+  mat=new THREE.MeshStandardMaterial({map:a,normalMap:n,normalScale:new THREE.Vector2(1.3,1.3),roughnessMap:m,metalnessMap:m,roughness:1,metalness:1,emissive:0xffffff,emissiveMap:g,emissiveIntensity:.3,envMap:env,envMapIntensity:.6,displacementMap:d,displacementScale:.04,displacementBias:-.02});
+  mat.onBeforeCompile=c=>{c.uniforms.uT=uT;c.fragmentShader='uniform float uT;\n'+c.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=.6+1.4*pow(max(0.,sin(vUv.x*12.566+vUv.y*9.-uT*1.3)),8.);')};
+  const seg=low?96:128;moon=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),mat);moon.castShadow=moon.receiveShadow=true;
+  moon.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,displacementMap:d,displacementScale:.04,displacementBias:-.02});scene.add(moon)
+ }).catch(()=>{if(zoom)finish()});
+}
+
+try{
+ R=new THREE.WebGLRenderer({alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;stage.append(R.domElement);
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.05,200);
+ key=new THREE.DirectionalLight(0xfff0d8,2);const rim=new THREE.DirectionalLight(0xbfd2ff,.5);rim.position.set(4,0,-2);
+ const hemi=new THREE.HemisphereLight(0xfff4e4,0x30333c,.2);scene.add(key,rim,hemi);
+ const sh=key.shadow;sh.mapSize.set(low?1024:2048,low?1024:2048);sh.bias=-.0004;sh.normalBias=.025;sh.radius=5;
+ Object.assign(sh.camera,{left:-2.4,right:2.4,top:2.4,bottom:-2.4,near:.5,far:16});
+ // Altının yansıtacağı stüdyo ortamı
+ const e=document.createElement('canvas');e.width=256;e.height=128;const x=e.getContext('2d');x.fillStyle='#15161a';x.fillRect(0,0,256,128);
+ [[50,35,45,'#fff2d0'],[180,55,35,'#c9a45a'],[120,100,50,'#4a5160']].forEach(([X,Y,w,c])=>{const q=x.createRadialGradient(X,Y,0,X,Y,w);q.addColorStop(0,c);q.addColorStop(1,'transparent');x.fillStyle=q;x.fillRect(0,0,256,128)});
+ const et=new THREE.CanvasTexture(e);et.encoding=THREE.sRGBEncoding;env=new THREE.PMREMGenerator(R).fromEquirectangular(et).texture;
+ // Kenar saçılması (Fresnel)
+ halo=new THREE.Mesh(new THREE.SphereGeometry(1.028,64,64),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=-p.xyz;gl_Position=projectionMatrix*p;}',
+  fragmentShader:'varying vec3 n,v;void main(){float a=pow(clamp(-dot(normalize(n),normalize(v))/.23,0.,1.),2.5);gl_FragColor=vec4(.78,.74,.62,a*.3);}'}));
+ // Ayrı ayrı yumuşakça parıldayan yıldızlar
+ const sp=[],sc=[],sz=[];for(let i=0;i<900;i++){sp.push((Math.random()-.5)*80,(Math.random()-.5)*80,-10-Math.random()*50);const c=new THREE.Color([0xffffff,0xbfd2ff,0xffe2b0][i%3]).multiplyScalar(.25+Math.random()*.6);sc.push(c.r,c.g,c.b);sz.push((i%30?1+Math.random()*.7:2.4)*R.getPixelRatio())}
+ const sg=new THREE.BufferGeometry();[['position',sp,3],['tint',sc,3],['sz',sz,1]].forEach(([n,a,k])=>sg.setAttribute(n,new THREE.Float32BufferAttribute(a,k)));
+ stars=new THREE.Points(sg,new THREE.ShaderMaterial({uniforms:{uT},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:'attribute vec3 tint;attribute float sz;uniform float uT;varying vec3 c;void main(){c=tint*(.75+.25*sin(uT*(1.+fract(position.x)*2.)+position.y*7.));gl_PointSize=sz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec3 c;void main(){gl_FragColor=vec4(c,smoothstep(.5,.15,length(gl_PointCoord-.5)));}'}));
+ scene.add(halo,stars);
+ // Obsidyen zemin: yumuşak gölge alır, kenarları görünmez
+ const m2=document.createElement('canvas');m2.width=m2.height=256;const mx=m2.getContext('2d'),mg=mx.createRadialGradient(128,128,0,128,128,128);mg.addColorStop(0,'#fff');mg.addColorStop(1,'#000');mx.fillStyle=mg;mx.fillRect(0,0,256,256);
+ floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshStandardMaterial({color:0x15161b,roughness:.9,transparent:true,alphaMap:new THREE.CanvasTexture(m2),depthWrite:false}));
+ floor.rotation.x=-Math.PI/2;floor.position.y=FY;floor.receiveShadow=true;scene.add(floor);
+ // Düzlemsel yansıma: aynalanmış kamera, yarım çözünürlüklü hedef
+ try{rt=new THREE.WebGLRenderTarget(2,2);mcam=new THREE.PerspectiveCamera();
+  mirror=new THREE.Mesh(floor.geometry,new THREE.ShaderMaterial({uniforms:{map:{value:rt.texture}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:'varying vec4 p,w;varying vec2 u;void main(){u=uv;w=modelMatrix*vec4(position,1.);p=projectionMatrix*viewMatrix*w;gl_Position=p;}',
+  fragmentShader:'uniform sampler2D map;varying vec4 p,w;varying vec2 u;void main(){vec2 s=p.xy/p.w*.5+.5;vec3 c=pow(texture2D(map,vec2(s.x,1.-s.y)).rgb,vec3(.4545));float f=pow(1.-abs(normalize(cameraPosition-w.xyz).y),3.);gl_FragColor=vec4(c,(.1+.08*f)*smoothstep(.5,.1,length(u-.5)));}'}));
+  mirror.rotation.copy(floor.rotation);mirror.position.y=FY+.002;scene.add(mirror)}catch(e){mirror=null}
+}catch(err){R=null;
+ // WebGL yoksa 2B yedek
+ const c=document.createElement('canvas');c.width=c.height=280;const x=c.getContext('2d'),q=x.createRadialGradient(100,90,10,140,140,130);q.addColorStop(0,'#eee');q.addColorStop(1,'#777');x.fillStyle=q;x.arc(140,140,125,0,7);x.fill();x.strokeStyle='#C89D28';x.lineWidth=3;x.beginPath();[[50,70],[105,120],[130,115],[160,170],[230,205]].forEach(p=>x.lineTo(...p));x.stroke();c.style.maxHeight='100%';stage.append(c)}
+
+function size(w,h){if(!R)return;R.setSize(w,h);if(rt){const q=R.getPixelRatio()/2;rt.setSize(Math.max(1,w*q|0),Math.max(1,h*q|0))}cam.aspect=w/h;cam.updateProjectionMatrix()}
+const fit=()=>{size(zoom?innerWidth:stage.clientWidth,zoom?innerHeight:stage.clientHeight)};addEventListener('resize',fit);fit();
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
+stage.onpointerdown=e=>drag=e.clientX;addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+addEventListener('pointermove',e=>{if(drag!==null&&moon){vx=(e.clientX-drag)*.006;moon.rotation.y+=vx;drag=e.clientX}});
+
+const ease=t=>t*t*(3-2*t);
+function loop(now){
+ requestAnimationFrame(loop);
+ if(!done&&!zoom&&video.duration&&!video.paused)setBar(video.currentTime/video.duration);
+ if(!R||!moon||(!seen&&!zoom))return;
+ halo.visible=stars.visible=floor.visible=zoom;if(mirror)mirror.visible=zoom;key.castShadow=zoom;
+ uT.value=calm?0:now/1000;mat.emissiveIntensity=.3;
+ if(zoom){if(!t0){t0=now;clearTimeout(timer)}
+  const s=calm?4.8:(now-t0)/1000,D=Math.max(6.8,1/(.325*.7*cam.aspect));
+  cam.fov=36;cam.position.set(0,0,1.9+(D-1.9)*ease(Math.min(1,s/4.8)));
+  key.position.set(-2.5+s*.14,3.8,3);key.intensity=2.1;moon.rotation.y=s*.12;
+  setBar(s/5.4);
+  if(s>=5.4&&!done)finish()
+ }else{cam.fov=30;cam.position.set(0,0,4.3);key.position.set(-3,2,4);key.intensity=2;
+  if(drag===null&&!calm){moon.rotation.y+=.0018+vx;vx*=.94}}
+ cam.updateProjectionMatrix();cam.lookAt(0,0,0);
+ if(zoom&&mirror)try{mcam.copy(cam);mcam.position.y=2*FY-cam.position.y;mcam.lookAt(0,2*FY,0);
+  halo.visible=stars.visible=floor.visible=mirror.visible=false;R.setRenderTarget(rt);R.clear();R.render(scene,mcam);
+  R.setRenderTarget(null);halo.visible=stars.visible=floor.visible=mirror.visible=true}
+ catch(e){R.setRenderTarget(null);scene.remove(mirror);mirror=null}
+ R.render(scene,cam);
+}
+requestAnimationFrame(loop);
+
+// --- Açılış: Önce bizim intro.mp4, yoksa/bozulursa 3B sinematik yedek ---
+function toHero(){
+ if(R&&zoom){stage.append(R.domElement);zoom=false;fit()}
+ intro.classList.add('gone');
+}
+function finish(){
+ if(done)return;
+ done=true;
+ clearTimeout(timer);clearTimeout(stallTimer);
+ setBar(1);
+ video.pause();
+ introLoader.hidden=true;introTap.hidden=true;soundBtn.hidden=true;
+ intro.classList.add('out');
+ heroEl.classList.remove('hero-enter');void heroEl.offsetWidth;heroEl.classList.add('hero-enter');
+ ended=setTimeout(toHero,calm?0:1350);
+}
+function fallback(){
+ if(done||zoom)return;
+ clearTimeout(timer);clearTimeout(stallTimer);
+ video.pause();video.style.display='none';
+ introLoader.hidden=true;introTap.hidden=true;soundBtn.hidden=true;
+ if(!R)return finish();
+ startTextures();
+ zoom=true;t0=0;setBar(0);
+ intro.prepend(R.domElement);fit();
+ timer=setTimeout(finish,9000);
+}
+function startVideo(){
+ video.muted=true;video.defaultMuted=true;video.playsInline=true;
+ video.setAttribute('muted','');video.setAttribute('playsinline','');
+ soundBtn.textContent='Sesi Aç';soundBtn.setAttribute('aria-pressed','false');
+ const p=video.play();
+ if(p&&typeof p.catch==='function'){
+  p.catch(err=>{
+   if(done||zoom||err?.name==='AbortError')return;
+   if(err?.name==='NotAllowedError'&&!video.error){
+    clearTimeout(timer);introLoader.hidden=true;introTap.hidden=false;return;
+   }
+   fallback();
+  });
+ }
+}
+function play(){
+ clearTimeout(timer);clearTimeout(stallTimer);clearTimeout(ended);
+ if(R&&zoom){stage.append(R.domElement);zoom=false;fit()}
+ done=false;setBar(0);
+ intro.classList.remove('gone','out');void intro.offsetWidth;
+ video.classList.remove('on');video.style.display='';
+ introLoader.hidden=false;introTap.hidden=true;soundBtn.hidden=true;
+ if(video.error)return fallback();
+ if(video.readyState===0)try{video.load()}catch(e){}
+ try{video.currentTime=0}catch(e){}
+ timer=setTimeout(fallback,6500);
+ startVideo();
+}
+video.onplaying=()=>{
+ if(done||zoom)return;
+ clearTimeout(timer);clearTimeout(stallTimer);
+ introLoader.hidden=true;introTap.hidden=true;soundBtn.hidden=false;
+ video.classList.add('on');
+};
+video.ontimeupdate=()=>{
+ if(done||zoom||!video.duration)return;
+ setBar(video.currentTime/video.duration);
+ if(video.currentTime>=video.duration-.12)finish();
+};
+video.onstalled=video.onwaiting=()=>{
+ if(done||zoom||video.paused)return;
+ clearTimeout(stallTimer);
+ stallTimer=setTimeout(()=>{if(!done&&!zoom&&!video.paused&&video.readyState<3)introLoader.hidden=false},900);
+ clearTimeout(timer);
+ timer=setTimeout(fallback,5500);
+};
+video.onerror=()=>{if(!done&&!zoom)fallback()};
+video.onended=finish;
+soundBtn.onclick=()=>{
+ video.muted=!video.muted;
+ soundBtn.textContent=video.muted?'Sesi Aç':'Sesi Kapat';
+ soundBtn.setAttribute('aria-pressed',String(!video.muted));
+ if(!video.muted&&video.paused&&!done&&!zoom)video.play().catch(()=>{});
+};
+introTap.onclick=()=>{
+ introTap.hidden=true;introLoader.hidden=false;
+ clearTimeout(timer);timer=setTimeout(fallback,6500);
+ startVideo();
+};
+$('#skip').onclick=finish;
+$$('[data-replay]').forEach(b=>b.onclick=()=>{menu(false);scrollTo(0,0);play()});
+
+// Video ilk karelerde takılmasın diye 3B dokular hafif gecikmeyle hazırlanır
+texTimer=setTimeout(startTextures,700);
+calm?finish():play();
+</script>
+</body>
+</html>
