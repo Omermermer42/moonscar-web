@@ -22,14 +22,9 @@ header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:spa
 nav{position:fixed;top:0;bottom:0;left:0;width:min(84vw,340px);z-index:40;background:#f7f8faf7;padding:90px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;overflow:auto;transform:translateX(-101%);visibility:hidden;transition:.45s cubic-bezier(.2,.9,.25,1)}
 .open nav{transform:none;visibility:visible;box-shadow:20px 0 60px #1113}
 nav .sub{padding-left:16px;font-size:14px}
-.right{display:flex;gap:12px;align-items:center;font-size:12px}
-.brand{display:inline-flex;align-items:center;gap:6px}
-.brand img{height:30px;width:auto;border-radius:6px;display:inline-block}
+.right{display:flex;gap:12px;align-items:center;font-size:12px}.brand img{height:30px}
 main{padding:64px 0 90px}
 .hero{text-align:center}
-.hero-enter h1,.hero-enter>p,.hero-enter #hedefler{animation:heroRise .9s cubic-bezier(.22,1,.36,1) both}
-.hero-enter>p{animation-delay:.12s}.hero-enter #hedefler{animation-delay:.22s}
-@keyframes heroRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #stage{height:min(36svh,340px);position:relative;touch-action:pan-y;cursor:grab}
 #stage:after{content:"";position:absolute;bottom:2px;left:50%;width:170px;height:18px;margin-left:-85px;background:radial-gradient(closest-side,#1113184d,transparent)}
 canvas{display:block;margin:auto}
@@ -39,12 +34,10 @@ section{max-width:960px;margin:auto;padding:36px 18px;scroll-margin-top:70px}h2{
 .row{display:flex;justify-content:space-between;align-items:center}
 .arr{display:none;width:40px;font-size:24px}@media(hover:hover){.arr{display:inline}}
 #track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px;scrollbar-width:none}
-#track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 76%;max-width:290px;scroll-snap-align:center;text-align:left}
-.vis{height:140px;border-radius:14px;background:var(--bg);box-shadow:inset 0 -30px 50px #0007,0 12px 24px #1112;overflow:hidden}
-.vis img{width:100%;height:100%;object-fit:cover;display:block}
+.vis{height:140px;border-radius:14px;background:var(--bg);box-shadow:inset 0 -30px 50px #0007,0 12px 24px #1112}
 .slide span{display:block;padding:8px 2px;font-size:14px;color:var(--ink)}
-#dots{display:flex;justify-content:center;gap:8px}#dots i{width:6px;height:6px;border-radius:9px;background:#c59b2744;transition:background .3s,width .3s}#dots i.on{background:#B5891C;width:16px}
+#dots{display:flex;justify-content:center;gap:8px}#dots i{width:6px;height:6px;border-radius:9px;background:#c59b2744}#dots i.on{background:#B5891C}
 .card{position:relative;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #c59b273d;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 2px 4px #1113180a,0 18px 40px #11131814;scroll-margin-top:80px}
 .card h3{font-size:18px;margin-bottom:8px}.card p{margin-bottom:8px;font-size:15px}
 .tag{display:inline-block;font-size:12px;border:1px solid #c59b2766;border-radius:20px;padding:1px 10px;margin:0 5px 5px 0}.stage{background:#111318;color:#E6CA7A}
@@ -59,52 +52,40 @@ input,textarea{display:block;width:100%;font:inherit;background:transparent;bord
 @keyframes br{70%{box-shadow:0 0 0 14px #c89d2800}}
 #sheet{position:fixed;right:16px;bottom:80px;z-index:26;display:grid;gap:14px;text-align:left}#sheet[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:45}
-
-/* --- SİNEMATİK AÇILIŞ (intro.mp4 + 3B Yedek) --- */
-#intro{position:fixed;inset:0;z-index:70;background:#000;overflow:hidden;transition:opacity 1.35s cubic-bezier(.22,1,.36,1),filter 1.35s ease}
-#intro.out{opacity:0;filter:brightness(1.28);pointer-events:none}
-#intro.gone{visibility:hidden;pointer-events:none}
-#intro video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .8s ease;-webkit-mask-image:radial-gradient(ellipse at center,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 72%,transparent 100%)}
+#intro{position:fixed;inset:0;z-index:70;background:#000;overflow:hidden;transition:opacity 1.4s ease,filter 1.4s ease}
+#intro.out{opacity:0;filter:brightness(1.35);pointer-events:none}
+#intro video{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s;-webkit-mask-image:radial-gradient(ellipse at center,#000 60%,transparent 100%)}
 #intro video.on{opacity:1}
-#intro canvas{position:absolute;inset:0;z-index:1;margin:auto;animation:fade 1s both}@keyframes fade{from{opacity:0}}
+#intro canvas{position:absolute;inset:0;margin:auto;animation:fade 1s both}@keyframes fade{from{opacity:0}}
 /* Optik köşe kararması ve ince film greni */
 #intro:before,#intro:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
-#intro:before{background:radial-gradient(ellipse at center,transparent 56%,#000a 100%)}
-#intro:after{opacity:.028;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-#introLoader{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;transition:opacity .5s ease}
-#introLoader[hidden]{display:none}
-#introLoader i{width:46px;height:46px;border-radius:50%;border:1.5px solid #c89d282e;border-top-color:#E6CA7A;animation:spin 1.1s linear infinite}
-#introLoader span{font-family:Cinzel,serif;font-size:12px;letter-spacing:.36em;color:#e6ca7acc}
-@keyframes spin{to{transform:rotate(360deg)}}
-#introTap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:13px 26px;border-radius:40px;border:1px solid #c89d28cc;background:#0a0b0ed9;backdrop-filter:blur(10px);color:#F3DF9A;font-size:14px;letter-spacing:.04em;box-shadow:0 0 32px #c89d2833}
-#introTap[hidden]{display:none}
-#introControls{position:absolute;right:16px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:8px;align-items:center}
-#introControls button{color:#eee;background:#0a0b0e88;backdrop-filter:blur(8px);border:1px solid #c89d2888;border-radius:30px;padding:9px 16px;min-height:40px;font-size:13px;transition:background .25s,border-color .25s}
-#introControls button:hover{background:#181a20cc;border-color:#E6CA7A}
-#introControls button[hidden]{display:none}
-#introBar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffffff14;z-index:4;pointer-events:none}
-#introBar i{display:block;height:100%;width:0%;background:var(--gold);transition:width .16s linear}
-
+#intro:before{background:radial-gradient(ellipse at center,transparent 50%,#000b 100%)}
+#intro:after{opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+#skip{z-index:3;position:absolute;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));color:#eee;border:1px solid #c89d2888;border-radius:30px;padding:8px 18px;font-size:13px}
 .rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.in{opacity:1;transform:none}
+/* İş Ver görseli, iki sütunlu kart ve büyütme penceresi */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#f4f5f7,#d9dade 60%,#E6CA7A)}
+.ph:before{content:"İş Ver";position:absolute;inset:0;display:grid;place-items:center;font:600 22px Cinzel,serif;color:#111318}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot{display:block;width:100%;aspect-ratio:4/3;border:1px solid #c59b2766;border-radius:12px;margin-bottom:14px;cursor:zoom-in}
+@media(min-width:720px){.duo{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:start}.duo .shot{margin:0}}
+.ex{border-left:2px solid #C89D28;padding-left:10px}
+#box{position:fixed;inset:0;z-index:80;background:#111318eb;display:flex;align-items:center;justify-content:center;padding:64px 16px}#box[hidden]{display:none}
+#box img{max-width:100%;max-height:100%;border:1px solid #c59b2799;border-radius:12px}
+#close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;width:44px;height:44px;color:#fff;font-size:30px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="intro" aria-label="Moonscar Company açılış animasyonu">
+<div id="intro">
 <!-- DEĞİŞTİR: İndirdiğin açılış videosunun adını intro.mp4 yapıp index.html ile aynı klasöre koy -->
-<video id="introVideo" src="intro.mp4" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-<div id="introLoader" aria-hidden="true"><i></i><span>MOONSCAR</span></div>
-<button id="introTap" type="button" hidden>Açılış Videosunu Oynat</button>
-<div id="introControls">
-  <button id="soundBtn" type="button" aria-pressed="false" hidden>Sesi Aç</button>
-  <button id="skip" type="button">Animasyonu Geç</button>
-</div>
-<div id="introBar" aria-hidden="true"><i></i></div>
+<video id="introVideo" src="intro.mp4" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<button id="skip">Animasyonu Geç</button>
 </div>
 <header>
 <button id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
 <div class="right">
-<!-- DEĞİŞTİR: logo.png dosyasını aynı klasöre koy (eğer .jpg ise buradaki logo.png yazısını logo.jpg yap) -->
+<!-- DEĞİŞTİR: logo.png dosyasını aynı klasöre koy -->
 <span class="brand"><img src="logo.png" alt="Moonscar Company" onerror="this.parentNode.textContent='◐ MOONSCAR COMPANY'"></span>
 <a href="#iletisim" data-go>İletişim</a></div>
 </header>
@@ -144,6 +125,7 @@ input,textarea{display:block;width:100%;font:inherit;background:transparent;bord
 <button id="fab" class="btn">Bize Ulaşın</button>
 <div id="sheet" class="card" hidden><a id="mail">E-posta Gönder</a><a id="wa" target="_blank" rel="noopener">WhatsApp'tan Yaz</a><button data-copy="email">E-postayı Kopyala</button></div>
 <div id="toast" role="status"></div>
+<div id="box" role="dialog" aria-modal="true" aria-label="Büyütülmüş görsel" hidden><button type="button" id="close" aria-label="Kapat">×</button><img src="./is-ver.jpg" alt="İş Ver görseli"></div>
 <script>
 // Düzenlenebilir bilgiler
 const CONFIG={
@@ -157,22 +139,29 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // DEĞİŞTİR: Gerçek görsel için .vis kutusunun içine <img src="proje1.jpg" alt=""> ekle
 const P=[
+// DEĞİŞTİR: is-ver.jpg dosyasını index.html ile aynı klasöre koy
+['İş Ver','İşverenlerin girip web sitesi, ödeme hizmet sağlayıcısı veya fiyat bilgilendirme sistemi gibi bir kere yaptırıp bir daha onun için masraf yapmak istemedikleri işleri ilan olarak verebildiği; işçilerin de işverene fiyat verebildiği bir platformdur. Sistemde ayrıca işçilerin kayıt listesi, puanlandırma sistemi ve işçilerin sistemde daha önce yaptığı projelerin işveren tarafından görülebileceği bir kayıt listesi bulunacak.','Küçük işletmelerin ihtiyaç duyduğu yazılıma ulaşmasını kolaylaştıracak.',['Web','C#','Python'],'Öncelikli Hedef','','is-ver.jpg','Örnek akış: Mustafa Bey, toptan satış firmasının web sitesi tasarımı için ilan açar; 5 yıldız üzerinden puanlanan yazılımcılar, 400 dolardan 150 dolara inen açık eksiltme teklifleriyle yarışır.'],
 ['Yapay Zekâ İş Akışı Asistanı','Tekrarlayan işleri anlayıp adımlara bölen bir yardımcı.','İnsanlara düşünmeye ve üretmeye daha çok zaman bırakacak.',['Python','Yapay Zeka'],'Vizyon & Planlama','radial-gradient(circle at 70% 30%,#E6CA7A,transparent 8%),repeating-linear-gradient(90deg,#2a2e38 0 34px,#4a5160 35px 36px)'],
 ['C# Oyun Çekirdek Motoru','Oyunlar için sade, yeniden kullanılabilir temel sistemler.','Küçük ekiplerin fikirlerini daha hızlı oynanır hale getirecek.',['C#'],'Ar-Ge Süreci','conic-gradient(from 210deg at 50% 25%,#15171d,#777d8a,#262a33,#b5891c,#15171d)'],
 ['Kintsugi Hata Analizi','Yazılım hatalarını ve verilerini anlamlı örüntülere dönüştüren araç.','Hataları gizlenecek kusur değil, onarım rehberi yapacak.',['Python','Yapay Zeka'],'Prototip Aşamasında','linear-gradient(112deg,transparent 47%,#E6CA7A 48% 49%,transparent 50%),linear-gradient(40deg,#8b8e95,#d9dade,#777a82)'],
 ['Sıfırdan Üretene Kodlama Portalı','Yeni başlayanları gerçek projelerle ilerleten öğrenme alanı.','Yazılım öğrenmeyi daha anlaşılır ve erişilebilir kılacak.',['C#','Python'],'Vizyon & Planlama','repeating-linear-gradient(0deg,#d7d8dc 0 17px,#8d919b 18px 34px)']];
 P.forEach((p,i)=>{
- $('#track').insertAdjacentHTML('beforeend',`<a class="slide" href="#p${i}" data-go><div class="vis" style="--bg:${p[5]}"></div><span>${p[0]}</span></a>`);
+ const img=p[6]?`<img src="./${p[6]}" alt="${p[0]} görseli" onerror="this.remove()">`:'';
+ $('#track').insertAdjacentHTML('beforeend',`<a class="slide" href="#p${i}" data-go><div class="vis${img?' ph':''}" style="--bg:${p[5]}">${img}</div><span>${p[0]}</span></a>`);
  $('#dots').insertAdjacentHTML('beforeend','<i></i>');
- $('#details').insertAdjacentHTML('beforeend',`<article class="card rv" id="p${i}"><h3>${p[0]}</h3><span class="tag stage">${p[4]}</span><p><b>Projenin Amacı:</b> ${p[1]}</p><p><b>Dünyaya Ne Katacak?</b> ${p[2]}</p>${p[3].map(t=>`<span class="tag">${t}</span>`).join('')}<p><a href="#hedefler" data-go><u>Hedeflere Dön</u></a></p></article>`);
+ $('#details').insertAdjacentHTML('beforeend',`<article class="card rv${img?' duo':''}" id="p${i}">${img?`<button type="button" class="shot ph" aria-label="Görseli büyüt">${img}</button>`:''}<div><h3>${p[0]}</h3><span class="tag stage">${p[4]}</span><p><b>Projenin Amacı:</b> ${p[1]}</p>${p[7]?`<p class="ex">${p[7]}</p>`:''}<p><b>Dünyaya Ne Katacak?</b> ${p[2]}</p>${p[3].map(t=>`<span class="tag">${t}</span>`).join('')}<p><a href="#hedefler" data-go><u>Hedeflere Dön</u></a></p></div></article>`);
 });
+// Görsel büyütme penceresi
+const box=$('#box'),big=box.querySelector('img');let last;
+const shut=()=>{if(box.hidden)return;box.hidden=true;document.body.style.overflow='';last.focus()};
+$$('.shot').forEach(b=>b.onclick=()=>{const im=b.querySelector('img');if(!im)return;last=b;big.src=im.src;box.hidden=false;document.body.style.overflow='hidden';$('#close').focus()});
+box.onclick=e=>{if(e.target!==big)shut()};
 const tr=$('#track'),step=()=>tr.children[1].offsetLeft-tr.children[0].offsetLeft;
-const dot=()=>{const n=Math.round(tr.scrollLeft/step());$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i==n))};
+const dot=()=>{const max=tr.scrollWidth-tr.clientWidth,n=max>0?Math.round(tr.scrollLeft/max*(P.length-1)):0;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i==n))};
 tr.onscroll=dot;dot();$$('.arr').forEach(b=>b.onclick=()=>tr.scrollBy({left:step()*b.dataset.d,behavior:'smooth'}));
 const menu=o=>{document.body.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)};
 $('#burger').onclick=()=>menu(!document.body.classList.contains('open'));
-document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!e.target.closest('nav')&&!e.target.closest('#burger'))menu(false)});
-addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);$('#sheet').hidden=true}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){shut();menu(false);$('#sheet').hidden=true}});
 $$('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();menu(false);const t=$(a.getAttribute('href'));t.classList.add('in');t.scrollIntoView({behavior:calm?'auto':'smooth'});t.classList.remove('lit');void t.offsetWidth;t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),2400)});
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));$$('.rv').forEach(e=>io.observe(e));
 // İletişim bilgileri
@@ -187,12 +176,9 @@ $('#form').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.isim.value.trim(
  location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Web sitesi mesajı: '+n)}&body=${encodeURIComponent(t+'\n\n'+m)}`;
  $('#msg').textContent='Mesajınız hazır. Açılan e-posta uygulamasından göndermeyi unutmayın.'};
 
-// Üç boyutlu Kintsugi Ay & Açılış Elemanları
-const stage=$('#stage'),heroEl=$('.hero'),intro=$('#intro'),video=$('#introVideo');
-const introLoader=$('#introLoader'),introTap=$('#introTap'),soundBtn=$('#soundBtn'),introBar=$('#introBar i');
-let R,scene,cam,moon,mat,key,halo,stars,floor,mirror,rt,mcam,env,vx=0,drag=null,seen=true,zoom=false,t0=0,done=false,timer,ended,texTimer,texStarted=false,stallTimer;
-
-const setBar=p=>{introBar.style.width=Math.max(0,Math.min(100,p*100)).toFixed(1)+'%'};
+// Üç boyutlu Kintsugi Ay
+const stage=$('#stage'),intro=$('#intro'),video=$('#introVideo');
+let R,scene,cam,moon,mat,key,halo,stars,floor,mirror,rt,mcam,vx=0,drag=null,seen=true,zoom=false,t0=0,done=true,timer,ended;
 
 // Küre üzerinde dikişsiz gürültü
 const hash=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1442695041);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967295};
@@ -219,6 +205,7 @@ async function textures(){
  [[370,195,.11],[180,300,.09],[720,170,.07]].forEach(c=>crater(...c,1));
  // Kintsugi fay hatları
  const cv=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.lineCap=x.lineJoin='round';x.strokeStyle='#fff';return x},gold=cv(),core=cv();
+ // Çatlaklar küre yüzeyinde yürütülür: dikiş ve kutup sıkışması olmaz
  const norm=v=>{const l=Math.hypot(...v);return v.map(a=>a/l)};
  function crack(p,t,n,w){while(n--){const d=p[0]*t[0]+p[1]*t[1]+p[2]*t[2];t=norm(t.map((a,i)=>a-p[i]*d));
   const c=[p[1]*t[2]-p[2]*t[1],p[2]*t[0]-p[0]*t[2],p[0]*t[1]-p[1]*t[0]],turn=(r()-.5)*.55;t=norm(t.map((a,i)=>a+c[i]*turn));
@@ -244,18 +231,6 @@ async function textures(){
  return out.map(([c,d],n)=>{c.putImageData(d,0,0);const t=new THREE.CanvasTexture(c.canvas);t.anisotropy=4;if(n==0||n==3)t.encoding=THREE.sRGBEncoding;return t});
 }
 
-function startTextures(){
- if(!R||texStarted)return;
- texStarted=true;
- clearTimeout(texTimer);
- textures().then(([a,n,m,g,d])=>{
-  mat=new THREE.MeshStandardMaterial({map:a,normalMap:n,normalScale:new THREE.Vector2(1.3,1.3),roughnessMap:m,metalnessMap:m,roughness:1,metalness:1,emissive:0xffffff,emissiveMap:g,emissiveIntensity:.3,envMap:env,envMapIntensity:.6,displacementMap:d,displacementScale:.04,displacementBias:-.02});
-  mat.onBeforeCompile=c=>{c.uniforms.uT=uT;c.fragmentShader='uniform float uT;\n'+c.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=.6+1.4*pow(max(0.,sin(vUv.x*12.566+vUv.y*9.-uT*1.3)),8.);')};
-  const seg=low?96:128;moon=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),mat);moon.castShadow=moon.receiveShadow=true;
-  moon.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,displacementMap:d,displacementScale:.04,displacementBias:-.02});scene.add(moon)
- }).catch(()=>{if(zoom)finish()});
-}
-
 try{
  R=new THREE.WebGLRenderer({alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
  R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;stage.append(R.domElement);
@@ -267,7 +242,7 @@ try{
  // Altının yansıtacağı stüdyo ortamı
  const e=document.createElement('canvas');e.width=256;e.height=128;const x=e.getContext('2d');x.fillStyle='#15161a';x.fillRect(0,0,256,128);
  [[50,35,45,'#fff2d0'],[180,55,35,'#c9a45a'],[120,100,50,'#4a5160']].forEach(([X,Y,w,c])=>{const q=x.createRadialGradient(X,Y,0,X,Y,w);q.addColorStop(0,c);q.addColorStop(1,'transparent');x.fillStyle=q;x.fillRect(0,0,256,128)});
- const et=new THREE.CanvasTexture(e);et.encoding=THREE.sRGBEncoding;env=new THREE.PMREMGenerator(R).fromEquirectangular(et).texture;
+ const et=new THREE.CanvasTexture(e);et.encoding=THREE.sRGBEncoding;const env=new THREE.PMREMGenerator(R).fromEquirectangular(et).texture;
  // Kenar saçılması (Fresnel)
  halo=new THREE.Mesh(new THREE.SphereGeometry(1.028,64,64),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=-p.xyz;gl_Position=projectionMatrix*p;}',
@@ -289,6 +264,11 @@ try{
   vertexShader:'varying vec4 p,w;varying vec2 u;void main(){u=uv;w=modelMatrix*vec4(position,1.);p=projectionMatrix*viewMatrix*w;gl_Position=p;}',
   fragmentShader:'uniform sampler2D map;varying vec4 p,w;varying vec2 u;void main(){vec2 s=p.xy/p.w*.5+.5;vec3 c=pow(texture2D(map,vec2(s.x,1.-s.y)).rgb,vec3(.4545));float f=pow(1.-abs(normalize(cameraPosition-w.xyz).y),3.);gl_FragColor=vec4(c,(.1+.08*f)*smoothstep(.5,.1,length(u-.5)));}'}));
   mirror.rotation.copy(floor.rotation);mirror.position.y=FY+.002;scene.add(mirror)}catch(e){mirror=null}
+ textures().then(([a,n,m,g,d])=>{mat=new THREE.MeshStandardMaterial({map:a,normalMap:n,normalScale:new THREE.Vector2(1.3,1.3),roughnessMap:m,metalnessMap:m,roughness:1,metalness:1,emissive:0xffffff,emissiveMap:g,emissiveIntensity:.3,envMap:env,envMapIntensity:.6,displacementMap:d,displacementScale:.04,displacementBias:-.02});
+  // Altın çatlaklar boyunca süzülen ince ışıltı
+  mat.onBeforeCompile=c=>{c.uniforms.uT=uT;c.fragmentShader='uniform float uT;\n'+c.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=.6+1.4*pow(max(0.,sin(vUv.x*12.566+vUv.y*9.-uT*1.3)),8.);')};
+  const seg=low?96:128;moon=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),mat);moon.castShadow=moon.receiveShadow=true;
+  moon.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,displacementMap:d,displacementScale:.04,displacementBias:-.02});scene.add(moon)}).catch(()=>{if(zoom)finish()});
 }catch(err){R=null;
  // WebGL yoksa 2B yedek
  const c=document.createElement('canvas');c.width=c.height=280;const x=c.getContext('2d'),q=x.createRadialGradient(100,90,10,140,140,130);q.addColorStop(0,'#eee');q.addColorStop(1,'#777');x.fillStyle=q;x.arc(140,140,125,0,7);x.fill();x.strokeStyle='#C89D28';x.lineWidth=3;x.beginPath();[[50,70],[105,120],[130,115],[160,170],[230,205]].forEach(p=>x.lineTo(...p));x.stroke();c.style.maxHeight='100%';stage.append(c)}
@@ -300,18 +280,14 @@ stage.onpointerdown=e=>drag=e.clientX;addEventListener('pointerup',()=>drag=null
 addEventListener('pointermove',e=>{if(drag!==null&&moon){vx=(e.clientX-drag)*.006;moon.rotation.y+=vx;drag=e.clientX}});
 
 const ease=t=>t*t*(3-2*t);
-function loop(now){
- requestAnimationFrame(loop);
- if(!done&&!zoom&&video.duration&&!video.paused)setBar(video.currentTime/video.duration);
- if(!R||!moon||(!seen&&!zoom))return;
+(function loop(now){requestAnimationFrame(loop);if(!R||!moon||(!seen&&!zoom))return;
  halo.visible=stars.visible=floor.visible=zoom;if(mirror)mirror.visible=zoom;key.castShadow=zoom;
  uT.value=calm?0:now/1000;mat.emissiveIntensity=.3;
  if(zoom){if(!t0){t0=now;clearTimeout(timer)}
-  const s=calm?4.8:(now-t0)/1000,D=Math.max(6.8,1/(.325*.7*cam.aspect));
-  cam.fov=36;cam.position.set(0,0,1.9+(D-1.9)*ease(Math.min(1,s/4.8)));
-  key.position.set(-2.5+s*.14,3.8,3);key.intensity=2.1;moon.rotation.y=s*.12;
-  setBar(s/5.4);
-  if(s>=5.4&&!done)finish()
+  const s=calm?8:(now-t0)/1000,D=Math.max(6.8,1/(.325*.7*cam.aspect));
+  cam.fov=36;cam.position.set(0,0,1.9+(D-1.9)*ease(Math.min(1,s/8)));
+  key.position.set(-2.5+s*.08,3.8,3);key.intensity=2.1;moon.rotation.y=s*.07;
+  if(s>=10&&!done)finish()
  }else{cam.fov=30;cam.position.set(0,0,4.3);key.position.set(-3,2,4);key.intensity=2;
   if(drag===null&&!calm){moon.rotation.y+=.0018+vx;vx*=.94}}
  cam.updateProjectionMatrix();cam.lookAt(0,0,0);
@@ -319,101 +295,24 @@ function loop(now){
   halo.visible=stars.visible=floor.visible=mirror.visible=false;R.setRenderTarget(rt);R.clear();R.render(scene,mcam);
   R.setRenderTarget(null);halo.visible=stars.visible=floor.visible=mirror.visible=true}
  catch(e){R.setRenderTarget(null);scene.remove(mirror);mirror=null}
- R.render(scene,cam);
-}
-requestAnimationFrame(loop);
+ R.render(scene,cam)})();
 
-// --- Açılış: Önce bizim intro.mp4, yoksa/bozulursa 3B sinematik yedek ---
-function toHero(){
- if(R&&zoom){stage.append(R.domElement);zoom=false;fit()}
- intro.classList.add('gone');
-}
-function finish(){
- if(done)return;
- done=true;
- clearTimeout(timer);clearTimeout(stallTimer);
- setBar(1);
- video.pause();
- introLoader.hidden=true;introTap.hidden=true;soundBtn.hidden=true;
- intro.classList.add('out');
- heroEl.classList.remove('hero-enter');void heroEl.offsetWidth;heroEl.classList.add('hero-enter');
- ended=setTimeout(toHero,calm?0:1350);
-}
-function fallback(){
- if(done||zoom)return;
- clearTimeout(timer);clearTimeout(stallTimer);
- video.pause();video.style.display='none';
- introLoader.hidden=true;introTap.hidden=true;soundBtn.hidden=true;
+// Açılış: önce video, olmazsa 3B sinematik giriş
+function toHero(){if(R&&zoom){stage.append(R.domElement);zoom=false;fit()}}
+function finish(){done=true;clearTimeout(timer);video.pause();intro.classList.add('out');ended=setTimeout(toHero,1400)}
+function fallback(){if(done||zoom)return;clearTimeout(timer);video.style.display='none';
  if(!R)return finish();
- startTextures();
- zoom=true;t0=0;setBar(0);
- intro.prepend(R.domElement);fit();
- timer=setTimeout(finish,9000);
-}
-function startVideo(){
- video.muted=true;video.defaultMuted=true;video.playsInline=true;
- video.setAttribute('muted','');video.setAttribute('playsinline','');
- soundBtn.textContent='Sesi Aç';soundBtn.setAttribute('aria-pressed','false');
- const p=video.play();
- if(p&&typeof p.catch==='function'){
-  p.catch(err=>{
-   if(done||zoom||err?.name==='AbortError')return;
-   if(err?.name==='NotAllowedError'&&!video.error){
-    clearTimeout(timer);introLoader.hidden=true;introTap.hidden=false;return;
-   }
-   fallback();
-  });
- }
-}
-function play(){
- clearTimeout(timer);clearTimeout(stallTimer);clearTimeout(ended);
- if(R&&zoom){stage.append(R.domElement);zoom=false;fit()}
- done=false;setBar(0);
- intro.classList.remove('gone','out');void intro.offsetWidth;
- video.classList.remove('on');video.style.display='';
- introLoader.hidden=false;introTap.hidden=true;soundBtn.hidden=true;
+ zoom=true;t0=0;intro.prepend(R.domElement);fit();
+ timer=setTimeout(finish,12000)}
+function play(){clearTimeout(timer);clearTimeout(ended);toHero();done=false;
+ intro.classList.remove('out');video.classList.remove('on');video.style.display='';
  if(video.error)return fallback();
- if(video.readyState===0)try{video.load()}catch(e){}
  try{video.currentTime=0}catch(e){}
- timer=setTimeout(fallback,6500);
- startVideo();
-}
-video.onplaying=()=>{
- if(done||zoom)return;
- clearTimeout(timer);clearTimeout(stallTimer);
- introLoader.hidden=true;introTap.hidden=true;soundBtn.hidden=false;
- video.classList.add('on');
-};
-video.ontimeupdate=()=>{
- if(done||zoom||!video.duration)return;
- setBar(video.currentTime/video.duration);
- if(video.currentTime>=video.duration-.12)finish();
-};
-video.onstalled=video.onwaiting=()=>{
- if(done||zoom||video.paused)return;
- clearTimeout(stallTimer);
- stallTimer=setTimeout(()=>{if(!done&&!zoom&&!video.paused&&video.readyState<3)introLoader.hidden=false},900);
- clearTimeout(timer);
- timer=setTimeout(fallback,5500);
-};
-video.onerror=()=>{if(!done&&!zoom)fallback()};
-video.onended=finish;
-soundBtn.onclick=()=>{
- video.muted=!video.muted;
- soundBtn.textContent=video.muted?'Sesi Aç':'Sesi Kapat';
- soundBtn.setAttribute('aria-pressed',String(!video.muted));
- if(!video.muted&&video.paused&&!done&&!zoom)video.play().catch(()=>{});
-};
-introTap.onclick=()=>{
- introTap.hidden=true;introLoader.hidden=false;
- clearTimeout(timer);timer=setTimeout(fallback,6500);
- startVideo();
-};
-$('#skip').onclick=finish;
+ timer=setTimeout(fallback,4000);video.play().catch(fallback)}
+video.onplaying=()=>{if(!zoom){clearTimeout(timer);video.classList.add('on')}};
+video.onstalled=video.onwaiting=()=>{if(!done&&!zoom){clearTimeout(timer);timer=setTimeout(fallback,4000)}};
+video.onerror=fallback;video.onended=finish;$('#skip').onclick=finish;
 $$('[data-replay]').forEach(b=>b.onclick=()=>{menu(false);scrollTo(0,0);play()});
-
-// Video ilk karelerde takılmasın diye 3B dokular hafif gecikmeyle hazırlanır
-texTimer=setTimeout(startTextures,700);
 calm?finish():play();
 </script>
 </body>
