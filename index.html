@@ -4,15 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Moonscar Company | Pürüzlerden Doğan Mükemmellik</title>
 <!-- DEĞİŞTİR: intro.mp4, logo.png, proje görselleri; e-posta, WhatsApp ve adres (aşağıdaki CONFIG) -->
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root{--ink:#111318;--slate:#4A5160;--gold:linear-gradient(115deg,#8E6B14,#C89D28 35%,#E6CA7A 55%,#B5891C)}
+:root{--ink:#1A1A1A;--slate:#2E2E2E;--gold:linear-gradient(115deg,#8E6B14,#C89D28 35%,#E6CA7A 55%,#B5891C)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:400 16px/1.65 'Plus Jakarta Sans',sans-serif;color:var(--slate);background:radial-gradient(circle at 50% 0,#fff,#F4F5F7 45%,#ECEEF2);overflow-x:hidden}
+body{font:400 16px/1.6 'Segoe UI Variable','Segoe UI','Inter',system-ui,-apple-system,sans-serif;color:var(--slate);background:radial-gradient(circle at 50% 0,#fff,#F4F5F7 45%,#ECEEF2);overflow-x:hidden}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.025;z-index:60;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-h1,h2,h3,.brand{font-family:Cinzel,serif;color:var(--ink);letter-spacing:.03em;line-height:1.3}
+h1,h2,h3,.brand{font-family:'Segoe UI Variable','Segoe UI','Inter',system-ui,-apple-system,sans-serif;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#f4f5f7cc;backdrop-filter:blur(14px)}
 #burger{width:44px;height:44px;position:relative;z-index:42}
@@ -28,16 +28,25 @@ main{padding:64px 0 90px}
 #stage{height:min(36svh,340px);position:relative;touch-action:pan-y;cursor:grab}
 #stage:after{content:"";position:absolute;bottom:2px;left:50%;width:170px;height:18px;margin-left:-85px;background:radial-gradient(closest-side,#1113184d,transparent)}
 canvas{display:block;margin:auto}
-h1{font-size:clamp(21px,6vw,38px);padding:8px 16px}.hero p{max-width:34em;margin:auto;padding:0 20px;font-size:14px}
+h1{font-size:clamp(21px,6vw,38px);padding:8px 16px}.hero>p{max-width:34em;margin:auto;padding:0 20px;font-size:14px}
 section{max-width:960px;margin:auto;padding:36px 18px;scroll-margin-top:70px}h2{font-size:24px;margin-bottom:16px}
 #hedefler{padding-top:14px;text-align:left}#hedefler h2{font-size:18px;margin:0}
-.row{display:flex;justify-content:space-between;align-items:center}
-.arr{display:none;width:40px;font-size:24px}@media(hover:hover){.arr{display:inline}}
-#track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px;scrollbar-width:none}
-.slide{flex:0 0 76%;max-width:290px;scroll-snap-align:center;text-align:left}
-.vis{height:140px;border-radius:14px;background:var(--bg);box-shadow:inset 0 -30px 50px #0007,0 12px 24px #1112}
-.slide span{display:block;padding:8px 2px;font-size:14px;color:var(--ink)}
-#dots{display:flex;justify-content:center;gap:8px}#dots i{width:6px;height:6px;border-radius:9px;background:#c59b2744}#dots i.on{background:#B5891C}
+#car{margin-top:12px;border:1px solid #d4af3766;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 12px 32px #1a1a1a12}
+#track{display:grid;touch-action:pan-y}
+.slide{grid-area:1/1;min-width:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(16px);transition:opacity .5s,transform .5s,visibility .5s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.vis{position:relative;height:280px;padding:16px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#fff,#FAF8F4 50%,#F4EBDA)}
+.vis svg{position:absolute;inset:0;width:100%;height:100%}.vis>b{position:relative;font-size:72px;font-weight:600;color:#c6a04a80}
+.info{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 22px;border-top:1px solid #d4af3766;background:linear-gradient(135deg,#fff,#F5EBD6 60%,#EFE0BF)}
+.info h3{font-size:28px}.info p{font-size:15px;line-height:1.55}.badge{font-size:12px;font-weight:600;border:1px solid #C6A04A;background:#FAF8F4;border-radius:20px;padding:2px 12px}
+.cta{margin-top:auto;background:#8F6A18;color:#fff;font-weight:600;padding:12px 24px;border-radius:4px}.cta:hover{background:#745512}
+@media(min-width:768px){.slide{flex-direction:row;min-height:388px}.info{order:-1;flex:0 0 45%;justify-content:center;padding:40px;border-top:0;border-right:1px solid #d4af3744}.info .cta{margin-top:8px}.vis{flex:1;height:auto;padding:24px}}
+#bar{display:flex;align-items:center;justify-content:space-between;padding:14px 8px;margin-top:8px;background:#fff;border-radius:8px}
+.round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #8F6A18;color:#8F6A18;font-size:20px}.round:disabled{opacity:.3;cursor:default}
+#mid,#dots{display:flex;align-items:center}#mid{gap:10px}
+#dots button{position:relative;width:24px;height:32px}#dots button:before{content:"";position:absolute;left:4px;top:15px;width:14px;height:3px;background:#dccfa9}
+#dots button.on{width:36px}#dots button.on:before{width:28px;background:#1A1A1A}
+#pp{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid #8F6A18;border-radius:10px;color:#8F6A18}
 .card{position:relative;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #c59b273d;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 2px 4px #1113180a,0 18px 40px #11131814;scroll-margin-top:80px}
 .card h3{font-size:18px;margin-bottom:8px}.card p{margin-bottom:8px;font-size:15px}
 .tag{display:inline-block;font-size:12px;border:1px solid #c59b2766;border-radius:20px;padding:1px 10px;margin:0 5px 5px 0}.stage{background:#111318;color:#E6CA7A}
@@ -65,14 +74,20 @@ input,textarea{display:block;width:100%;font:inherit;background:transparent;bord
 .rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.in{opacity:1;transform:none}
 /* İş Ver görseli, iki sütunlu kart ve büyütme penceresi */
 .ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#f4f5f7,#d9dade 60%,#E6CA7A)}
-.ph:before{content:"İş Ver";position:absolute;inset:0;display:grid;place-items:center;font:600 22px Cinzel,serif;color:#111318}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot{display:block;width:100%;aspect-ratio:4/3;border:1px solid #c59b2766;border-radius:12px;margin-bottom:14px;cursor:zoom-in}
-@media(min-width:720px){.duo{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:start}.duo .shot{margin:0}}
+.ph:before{content:"İş Ver";position:absolute;inset:0;display:grid;place-items:center;font:600 22px 'Segoe UI Variable','Segoe UI','Inter',system-ui,-apple-system,sans-serif;color:#111318}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.shot{display:block;width:100%;aspect-ratio:3/4;max-height:480px;border:1px solid #c59b2766;border-radius:12px;margin-bottom:14px;cursor:zoom-in}
+@media(min-width:720px){.duo{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:24px;align-items:start}.duo .shot{margin:0;max-height:none}}
 .ex{border-left:2px solid #C89D28;padding-left:10px}
 #box{position:fixed;inset:0;z-index:80;background:#111318eb;display:flex;align-items:center;justify-content:center;padding:64px 16px}#box[hidden]{display:none}
 #box img{max-width:100%;max-height:100%;border:1px solid #c59b2799;border-radius:12px}
 #close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;width:44px;height:44px;color:#fff;font-size:30px}
+/* Kurumsal beyaz-altın uyumu */
+.card{border-radius:8px;border-color:#d4af3766;background:linear-gradient(160deg,#fff 55%,#FAF5E8)}
+.btn,.tag{font-weight:600}
+.vis .shot{width:auto;height:248px;max-width:100%;aspect-ratio:3/4;margin:0;background:#FAF8F4;border-radius:8px;box-shadow:0 8px 24px #1a1a1a14}
+.vis .ph img{-webkit-user-drag:none}
+@media(min-width:768px){.vis .shot{height:340px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -102,8 +117,9 @@ input,textarea{display:block;width:100%;font:inherit;background:transparent;bord
 <h1>Pürüzlerden Doğan Mükemmellik</h1>
 <p>C#, Python ve yapay zekâ ile dijital dünyadaki eksikleri sade, güvenilir ve kalıcı yazılım çözümlerine dönüştürüyoruz.</p>
 <section id="hedefler">
-<div class="row"><h2>Hedeflerimiz</h2><div><button class="arr" data-d="-1" aria-label="Önceki">‹</button><button class="arr" data-d="1" aria-label="Sonraki">›</button></div></div>
-<div id="track"></div><div id="dots"></div>
+<h2>Hedeflerimiz</h2>
+<div id="car"><div id="track" aria-live="off"></div></div>
+<div id="bar"><button type="button" class="round" id="prev" aria-label="Önceki">←</button><div id="mid"><div id="dots"></div><button type="button" id="pp"></button></div><button type="button" class="round" id="next" aria-label="Sonraki">→</button></div>
 </section>
 </div>
 <section id="projeler"><h2>Projelerimiz</h2><div id="details"></div></section>
@@ -147,8 +163,11 @@ const P=[
 ['Sıfırdan Üretene Kodlama Portalı','Yeni başlayanları gerçek projelerle ilerleten öğrenme alanı.','Yazılım öğrenmeyi daha anlaşılır ve erişilebilir kılacak.',['C#','Python'],'Vizyon & Planlama','repeating-linear-gradient(0deg,#d7d8dc 0 17px,#8d919b 18px 34px)']];
 P.forEach((p,i)=>{
  const img=p[6]?`<img src="./${p[6]}" alt="${p[0]} görseli" onerror="this.remove()">`:'';
- $('#track').insertAdjacentHTML('beforeend',`<a class="slide" href="#p${i}" data-go><div class="vis${img?' ph':''}" style="--bg:${p[5]}">${img}</div><span>${p[0]}</span></a>`);
- $('#dots').insertAdjacentHTML('beforeend','<i></i>');
+ // İnce altın Kintsugi çizgileri (görseli olmayan projeler için)
+ const art=img?`<button type="button" class="shot ph" aria-label="Görseli büyüt">${img}</button>`:`<svg viewBox="0 0 400 240" preserveAspectRatio="none" fill="none" stroke="#C6A04A" aria-hidden="true"><path d="M0 ${40+i*30}L90 ${90+i*8}L150 70L230 ${150-i*12}L300 130L400 ${200-i*25}M150 70L175 0M230 ${150-i*12}L210 240"/><circle cx="${110+i*45}" cy="120" r="82" stroke-opacity=".35"/></svg><b>0${i+1}</b>`;
+ const sum=i?p[1]:'İşverenlerin tek seferlik yazılım işlerini ilan olarak verdiği, işçilerin fiyat teklif ettiği platform.';
+ $('#track').insertAdjacentHTML('beforeend',`<div class="slide"><div class="vis">${art}</div><div class="info"><span class="badge">${p[4]}</span><h3>${p[0]}</h3><p>${sum}</p><a class="cta" href="#p${i}" data-go>Projeyi İncele</a></div></div>`);
+ $('#dots').insertAdjacentHTML('beforeend',`<button type="button" aria-label="${i+1}. proje"></button>`);
  $('#details').insertAdjacentHTML('beforeend',`<article class="card rv${img?' duo':''}" id="p${i}">${img?`<button type="button" class="shot ph" aria-label="Görseli büyüt">${img}</button>`:''}<div><h3>${p[0]}</h3><span class="tag stage">${p[4]}</span><p><b>Projenin Amacı:</b> ${p[1]}</p>${p[7]?`<p class="ex">${p[7]}</p>`:''}<p><b>Dünyaya Ne Katacak?</b> ${p[2]}</p>${p[3].map(t=>`<span class="tag">${t}</span>`).join('')}<p><a href="#hedefler" data-go><u>Hedeflere Dön</u></a></p></div></article>`);
 });
 // Görsel büyütme penceresi
@@ -156,9 +175,19 @@ const box=$('#box'),big=box.querySelector('img');let last;
 const shut=()=>{if(box.hidden)return;box.hidden=true;document.body.style.overflow='';last.focus()};
 $$('.shot').forEach(b=>b.onclick=()=>{const im=b.querySelector('img');if(!im)return;last=b;big.src=im.src;box.hidden=false;document.body.style.overflow='hidden';$('#close').focus()});
 box.onclick=e=>{if(e.target!==big)shut()};
-const tr=$('#track'),step=()=>tr.children[1].offsetLeft-tr.children[0].offsetLeft;
-const dot=()=>{const max=tr.scrollWidth-tr.clientWidth,n=max>0?Math.round(tr.scrollLeft/max*(P.length-1)):0;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i==n))};
-tr.onscroll=dot;dot();$$('.arr').forEach(b=>b.onclick=()=>tr.scrollBy({left:step()*b.dataset.d,behavior:'smooth'}));
+// Slayt gösterisi: oklar, çizgiler, duraklatma ve kaydırma
+const tr=$('#track'),S=[...tr.children],D=[...$$('#dots button')];let cur=0,auto=!calm,clock,sx=null,swiped=false;
+const ICON_PAUSE='<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>';
+const ICON_PLAY='<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5L12 7L3 12.5Z"/></svg>';
+function restart(){clearInterval(clock);$('#pp').innerHTML=auto?ICON_PAUSE:ICON_PLAY;$('#pp').setAttribute('aria-label',auto?'Duraklat':'Oynat');
+ if(auto)clock=setInterval(()=>{if(done&&!document.hidden&&box.hidden)go(cur+1)},6000)}
+function go(n){cur=(n+P.length)%P.length;S.forEach((s,i)=>s.classList.toggle('on',i==cur));D.forEach((d,i)=>{d.classList.toggle('on',i==cur);d.setAttribute('aria-current',i==cur)});
+ $('#prev').disabled=!cur;$('#next').disabled=cur==P.length-1;restart()}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);D.forEach((d,i)=>d.onclick=()=>go(i));$('#pp').onclick=()=>{auto=!auto;restart()};
+tr.onpointerdown=e=>{sx=e.clientX;swiped=false};tr.onpointercancel=()=>sx=null;
+tr.onpointerup=e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>45){swiped=true;go(Math.max(0,Math.min(P.length-1,cur+(d<0?1:-1))))}};
+tr.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true);
+go(0);
 const menu=o=>{document.body.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)};
 $('#burger').onclick=()=>menu(!document.body.classList.contains('open'));
 addEventListener('keydown',e=>{if(e.key=='Escape'){shut();menu(false);$('#sheet').hidden=true}});
